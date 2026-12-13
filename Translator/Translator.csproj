@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Windows 10 SDK hedefi: Windows.Media.SpeechSynthesis (sesli okuma) API'sine erişim için -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <!-- .NET 8 yoksa makinedeki daha yeni .NET sürümüyle de çalışsın -->
+    <RollForward>LatestMajor</RollForward>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Translator</RootNamespace>
+    <AssemblyName>Translator</AssemblyName>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Örnek ayar dosyası çıktı klasörüne kopyalanır; asıl ayarlar.json depoya eklenmez -->
+    <None Include="ayarlar.ornek.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="ayarlar.json" Condition="Exists('ayarlar.json')" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
